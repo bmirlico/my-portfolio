@@ -230,16 +230,32 @@ main {
   color-scheme: normal;
 }
 /* Stands in for the form until Beehiiv's loader has sized its iframe, matching the form's style in Beehiiv. */
+/*
+ * Inter is the font of the form in Beehiiv, which only loads its regular weight, also for the "Medium" button.
+ * font-display: block, so the stand-in never shows in a fallback font, which is smaller.
+ */
+@font-face {
+  font-family: "Inter Stand-in";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("../node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2") format("woff2");
+}
 .sub-stand-in {
   position: absolute;
   inset: 0;
   display: flex;
   gap: 6px;
-  /* The font of the form in Beehiiv, so the swap doesn't show. */
-  font-family: "Inter", var(--sans);
+  font-family: "Inter Stand-in", var(--sans);
 }
+/* Beehiiv's iframe paints a frame or two after it's sized, so the stand-in stays behind it a little longer. */
 .sub:has(iframe[data-bhv-sized]) .sub-stand-in {
-  display: none;
+  animation: sub-stand-in-out 0s 0.4s forwards;
+}
+@keyframes sub-stand-in-out {
+  to {
+    visibility: hidden;
+  }
 }
 .sub-field {
   flex: 1;
@@ -256,6 +272,7 @@ main {
 .sub-stand-in .btn {
   height: 42px;
   padding: 0 16px;
+  font-weight: 400;
 }
 
 footer {
