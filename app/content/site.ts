@@ -12,7 +12,8 @@ export const PERSON = {
   x: { handle: "bmirlico", url: "https://x.com/bmirlico" },
   linkedin: "https://www.linkedin.com/in/bastien-mirlicourtois/",
   github: "https://github.com/bmirlico",
-  newsletter: "https://thelearningmachine.dev",
+  // Beehiiv's hosted page for the newsletter, used when the subscribe form can't reach the API.
+  newsletterFallback: "https://thelearningmachine.beehiiv.com/subscribe",
   jobTitle: { en: "Product engineer", fr: "Product engineer" } satisfies T,
 };
 

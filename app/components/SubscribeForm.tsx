@@ -51,7 +51,7 @@ export function SubscribeForm({ accent = false }: Props) {
       )}
       {status === "error" && (
         <p className="form-msg" role="alert">
-          {t.form.fallback} <a href={PERSON.newsletter}>thelearningmachine.dev</a>.
+          {t.form.fallback} <a href={PERSON.newsletterFallback}>thelearningmachine.beehiiv.com</a>.
         </p>
       )}
     </>

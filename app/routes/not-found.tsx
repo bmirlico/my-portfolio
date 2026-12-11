@@ -1,13 +1,10 @@
 import { Link } from "react-router";
-import { DICTS } from "~/content/i18n";
 import { useLocale } from "~/lib/i18n";
-import { localeFromPath, pathFor } from "~/lib/paths";
+import { pathFor } from "~/lib/paths";
+import { notFoundMeta } from "~/lib/seo";
 import type { Route } from "./+types/not-found";
 
-export const meta: Route.MetaFunction = ({ location }) => {
-  const { title, description } = DICTS[localeFromPath(location.pathname)].meta.notFound;
-  return [{ title }, { name: "description", content: description }, { name: "robots", content: "noindex" }];
-};
+export const meta: Route.MetaFunction = ({ location }) => notFoundMeta(location.pathname);
 
 export default function NotFound() {
   const { locale, t } = useLocale();

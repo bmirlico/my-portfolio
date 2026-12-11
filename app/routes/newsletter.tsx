@@ -1,10 +1,12 @@
 import { useMemo, useState } from "react";
+import { Link } from "react-router";
 import { SearchBox } from "~/components/SearchBox";
 import { SubscribeForm } from "~/components/SubscribeForm";
 import newsletter from "~/data/newsletter.json";
-import { COVER_PALETTE, ISSUE_COVERS, PERSON } from "~/content/site";
+import { PERSON } from "~/content/site";
+import { coverFor, issueNumber } from "~/lib/covers";
 import { formatDate, useLocale } from "~/lib/i18n";
-import { SITE_URL } from "~/lib/paths";
+import { SITE_URL, articlePath } from "~/lib/paths";
 import { jsonLd, pageMeta } from "~/lib/seo";
 import type { Route } from "./+types/newsletter";
 
@@ -21,12 +23,13 @@ export const meta: Route.MetaFunction = ({ location }) =>
         "@type": "Blog",
         "@id": `${SITE_URL}/newsletter#blog`,
         name: "The Learning Machine",
-        url: PERSON.newsletter,
-        author: { "@type": "Person", name: PERSON.name, url: SITE_URL },
+        url: `${SITE_URL}/newsletter`,
+        author: { "@id": `${SITE_URL}/#person`, "@type": "Person", name: PERSON.name, url: SITE_URL },
         blogPost: newsletter.issues.map((i) => ({
           "@type": "BlogPosting",
+          "@id": `${SITE_URL}${articlePath(i.slug, "en")}#article`,
           headline: i.title,
-          url: i.url,
+          url: `${SITE_URL}${articlePath(i.slug, "en")}`,
           datePublished: i.date,
           author: { "@type": "Person", name: PERSON.name },
         })),
@@ -34,33 +37,24 @@ export const meta: Route.MetaFunction = ({ location }) =>
     ]),
   ]);
 
-function coverFor(issue: Issue, index: number) {
-  const custom = ISSUE_COVERS[issue.slug];
-  if (custom) return custom;
-  const words = issue.title.split(/\s+/).slice(0, 3).join("\n");
-  return { text: words, ...COVER_PALETTE[index % COVER_PALETTE.length] };
-}
-
 function IssueCard({ issue, number }: { issue: Issue; number: number }) {
   const { locale, t } = useLocale();
   const cover = coverFor(issue, number);
   return (
-    <a className="issue" href={issue.url}>
+    <Link className="issue" to={articlePath(issue.slug, locale)} prefetch="intent">
       <div className="cover" style={{ background: cover.bg, color: cover.fg }} aria-hidden="true">
-        <span className="cn">No. {String(number).padStart(2, "0")}</span>
+        <span className="cn">{issueNumber(number)}</span>
         <span className="ct">{cover.text}</span>
       </div>
       <div className="meta">
         <time dateTime={issue.date}>{formatDate(issue.date, locale, { month: "short", day: "numeric", year: "numeric" })}</time>
-        {issue.minutes && (
-          <span>
-            {issue.minutes} {t.newsletter.minRead}
-          </span>
-        )}
+        <span>
+          {issue.minutes} {t.newsletter.minRead}
+        </span>
       </div>
       <h3>{issue.title}</h3>
       <p>{issue.excerpt}</p>
-    </a>
+    </Link>
   );
 }
 

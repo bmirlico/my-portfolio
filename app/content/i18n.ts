@@ -71,6 +71,13 @@ const en = {
     ctaTitle: "Get the next issue in your inbox",
     ctaText: "No spam. Just the write-up, every few weeks.",
   },
+  article: {
+    back: "All issues",
+    by: "By",
+    newer: "Newer",
+    older: "Older",
+    inEnglish: "",
+  },
   tweets: {
     tagline: "What I post on X, newest first.",
     count: (n: number) => `${n} ${n === 1 ? "tweet" : "tweets"}`,
@@ -182,6 +189,13 @@ const fr: Dict = {
     minRead: "min",
     ctaTitle: "Reçois le prochain numéro par email",
     ctaText: "Pas de spam. Juste l'article, toutes les quelques semaines.",
+  },
+  article: {
+    back: "Tous les numéros",
+    by: "Par",
+    newer: "Plus récent",
+    older: "Plus ancien",
+    inEnglish: "Cet article est en anglais.",
   },
   tweets: {
     tagline: "Ce que je publie sur X, du plus récent au plus ancien.",
