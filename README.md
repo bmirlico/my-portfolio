@@ -63,6 +63,11 @@ Every build also fetches the feed first (`prebuild`), and keeps the committed is
 On a paid Beehiiv plan, a webhook (`post.sent`, `post.updated`) set to the Render deploy hook rebuilds the site right away.
 Each issue gets a typographic cover, hand-made ones are in `ISSUE_COVERS` in `app/content/site.ts`.
 
+The subscribe forms are Beehiiv's embedded forms (Subscribers > Subscribe forms), so subscribers go straight to Beehiiv with no backend.
+There are four, "Site EN", "Site FR" and their "accent" copies with the amber button, listed in `BEEHIIV_FORMS` in `app/content/site.ts`.
+Their look and texts are edited in Beehiiv.
+In its builder, type numbers and press Enter: leaving a field with Tab saves a tab character in the value, which breaks the form's CSS.
+
 ## Getting started
 
 ```sh
@@ -82,7 +87,6 @@ Copy `.env.example` to `.env` to enable the voice agent locally.
 |---|---|---|
 | `VITE_ELEVENLABS_AGENT_ID` | build | ElevenLabs agent for "Talk to my agent" |
 | `VITE_ELEVENLABS_PHONE_NUMBER` | build | Number called on touch devices |
-| `VITE_NEWSLETTER_SUBSCRIBE_URL` | build | Subscribe endpoint, defaults to the one of thelearningmachine.dev (Beehiiv, with CORS for this site) |
 | `BEEHIIV_RSS_URL` | build, data script | Overrides the Beehiiv RSS feed URL, only needed if the feed is regenerated in Beehiiv |
 | `GITHUB_TOKEN` | data script | Contribution calendar (the Actions token works) |
 | `X_BEARER_TOKEN` | data script | Tweets, as a GitHub Actions secret |
