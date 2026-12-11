@@ -1,52 +1,59 @@
-import { useEffect, useRef } from "react";
-import { BEEHIIV_FORMS, PERSON } from "~/content/site";
-import { hydrated } from "~/lib/hydration";
+import { useId, useState, type FormEvent } from "react";
+import { PERSON } from "~/content/site";
 import { useLocale } from "~/lib/i18n";
+import { subscribe, type SubscribeResult } from "~/lib/subscribe";
 
 type Props = { accent?: boolean };
 
-export const BEEHIIV_LOADER = "https://subscribe-forms.beehiiv.com/v3/loader.js";
-
-/**
- * Beehiiv's embedded subscribe form. Beehiiv adds the subscriber itself, so the site needs no API key or backend.
- * Its look (colors, font, texts) is set in Beehiiv > Subscribers > Subscribe forms, one form per locale and variant.
- *
- * Beehiiv's loader renders the form's iframe next to the script tag that loaded it.
- * The script is part of the prerendered HTML, so it starts loading with the page instead of after hydration.
- * Until the form shows up, a look-alike stands in its place, whose button opens Beehiiv's own subscribe page.
- */
 export function SubscribeForm({ accent = false }: Props) {
-  const { t, locale } = useLocale();
-  const slot = useRef<HTMLDivElement>(null);
-  const form = BEEHIIV_FORMS[locale][accent ? "accent" : "default"];
+  const { t } = useLocale();
+  const id = useId();
+  const [status, setStatus] = useState<"idle" | "sending" | SubscribeResult>("idle");
 
-  useEffect(() => {
-    const el = slot.current;
-    // On the first load, the browser already ran the script from the HTML.
-    if (!el || !hydrated) return;
-    // After a client-side navigation, React inserted the script as HTML, which browsers don't run.
-    const script = document.createElement("script");
-    script.src = BEEHIIV_LOADER;
-    script.async = true;
-    script.dataset.beehiivForm = form;
-    el.replaceChildren(script);
-  }, [form]);
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const email = String(new FormData(e.currentTarget).get("email") ?? "").trim();
+    setStatus("sending");
+    setStatus(await subscribe(email));
+  }
+
+  if (status === "ok" || status === "already") {
+    return (
+      <p className="form-msg ok" role="status">
+        {status === "ok" ? t.form.success : t.form.already}
+      </p>
+    );
+  }
 
   return (
-    <div className="sub">
-      <div className="sub-stand-in" aria-hidden="true">
-        <span className="sub-field">{t.form.placeholder}</span>
-        <a className={accent ? "btn accent" : "btn"} href={PERSON.newsletterSubscribe} tabIndex={-1}>
-          {t.subscribe}
-        </a>
-      </div>
-      <div
-        ref={slot}
-        className="sub-slot"
-        dangerouslySetInnerHTML={{
-          __html: `<script async src="${BEEHIIV_LOADER}" data-beehiiv-form="${form}"></script>`,
-        }}
-      />
-    </div>
+    <>
+      <form className="sub" onSubmit={onSubmit} noValidate>
+        <label htmlFor={id} className="sr-only">
+          {t.form.emailLabel}
+        </label>
+        <input
+          id={id}
+          name="email"
+          type="email"
+          autoComplete="email"
+          required
+          placeholder={t.form.placeholder}
+          aria-invalid={status === "invalid" || undefined}
+        />
+        <button className={accent ? "btn accent" : "btn"} disabled={status === "sending"}>
+          {status === "sending" ? t.form.sending : t.subscribe}
+        </button>
+      </form>
+      {status === "invalid" && (
+        <p className="form-msg" role="alert">
+          {t.form.invalid}
+        </p>
+      )}
+      {status === "error" && (
+        <p className="form-msg" role="alert">
+          {t.form.fallback} <a href={PERSON.newsletterFallback}>thelearningmachine.beehiiv.com</a>.
+        </p>
+      )}
+    </>
   );
 }
