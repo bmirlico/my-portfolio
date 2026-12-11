@@ -2,8 +2,8 @@
 //   - app/data/newsletter.json        one entry per issue (title, slug, date, excerpt, reading time, image)
 //   - app/data/articles/<slug>.html   the issue body, sanitized and with highlighted code blocks
 //
-// Articles are written in Beehiiv. Publishing one fires a Beehiiv webhook that calls the Render deploy hook,
-// and the build runs this script first (see "prebuild" in package.json), so the new issue goes live on its own.
+// Articles are written in Beehiiv. The refresh-data workflow runs this every 10 minutes and commits any change,
+// which redeploys the site. Every build also runs it first (see "prebuild" in package.json).
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
