@@ -49,6 +49,7 @@ const en = {
     micDenied: "Microphone access is needed to talk to my agent.",
     failed: "Could not reach my agent. Try again in a moment.",
   },
+  form: { placeholder: "you@example.com" },
   newsletter: {
     tagline: "What I didn't understand the first time, written down.",
     small: "Free. A new issue every few weeks. Unsubscribe anytime.",
@@ -159,6 +160,7 @@ const fr: Dict = {
     micDenied: "Il faut autoriser le micro pour parler à mon agent.",
     failed: "Impossible de joindre mon agent. Réessaie dans un instant.",
   },
+  form: { placeholder: "toi@exemple.com" },
   newsletter: {
     tagline: "Ce que je n'ai pas compris du premier coup, mis par écrit.",
     small: "Gratuit. Un nouveau numéro toutes les quelques semaines. Désinscription en un clic.",
