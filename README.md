@@ -45,20 +45,22 @@ Live: [bastienmirlicourtois.com](https://bastienmirlicourtois.com)
   - `linkedin.json`: daily engagements from a LinkedIn content analytics export (past 365 days, `.xlsx`) dropped in `data/linkedin/`.
     That folder is git-ignored because the export also holds audience demographics.
 - `npm run data` refreshes these files.
-  The `Refresh site data` GitHub Action runs it every 6 hours (every hour for the newsletter) and commits only when something changed, which redeploys the site.
+  The `Refresh site data` GitHub Action runs it on a schedule (newsletter every 10 minutes, GitHub daily, tweets weekly) and commits only when something changed, which redeploys the site.
+  Tweets are paid X API reads, so a weekly run only reads the last 30 days again.
 
 ## Newsletter
 
 Issues are written and sent from [Beehiiv](https://app.beehiiv.com).
 Publishing one goes live on this site on its own:
 
-1. Beehiiv calls a webhook (`post.sent` and `post.updated`) set to the Render deploy hook of this site.
-2. Render rebuilds the site. `npm run build` first runs `prebuild`, which fetches the Beehiiv RSS feed (Settings > RSS).
-3. `scripts/newsletter.mjs` sanitizes each issue, highlights its code blocks with Shiki, and writes `app/data/newsletter.json` and `app/data/articles/<slug>.html`.
+1. Every 10 minutes, the `Refresh site data` GitHub Action reads the Beehiiv RSS feed (Settings > RSS).
+2. `scripts/newsletter.mjs` sanitizes each issue, highlights its code blocks with Shiki, and writes `app/data/newsletter.json` and `app/data/articles/<slug>.html`.
+3. When an issue was added, edited or removed, the Action commits these files, and the push makes Render rebuild the site.
 4. Every issue is prerendered at `/newsletter/<slug>`.
 
-If the feed can't be fetched during a build, the build keeps the committed issues.
-The hourly GitHub Action catches anything the webhook missed, like a deleted post.
+Beehiiv takes a few minutes to list a new post in its feed, so an issue usually shows up here 10 to 30 minutes after it's published.
+Every build also fetches the feed first (`prebuild`), and keeps the committed issues if the feed can't be fetched.
+On a paid Beehiiv plan, a webhook (`post.sent`, `post.updated`) set to the Render deploy hook rebuilds the site right away.
 Each issue gets a typographic cover, hand-made ones are in `ISSUE_COVERS` in `app/content/site.ts`.
 
 ## Getting started

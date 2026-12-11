@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Refreshes the JSON files in app/data from external sources.
-// Run locally with `npm run data`, and every few hours by .github/workflows/refresh-data.yml.
+// Run locally with `npm run data`, and on a schedule by .github/workflows/refresh-data.yml.
 // Each source is independent: if one fails or has no credentials, its file is left untouched.
 //
 //   node scripts/fetch-data.mjs                     every source, exits 1 if one failed
@@ -112,9 +112,14 @@ async function x() {
     if (!res.ok) throw new Error(`X ${res.status} ${await res.text()}`);
     return res.json();
   };
+  // X bills every post read, so only the last 30 days are read again (to refresh recent likes).
+  // Older tweets keep the values from when they were last read. The first run reads the whole year.
+  const yearAgo = new Date(Date.UTC(today.getUTCFullYear() - 1, today.getUTCMonth(), today.getUTCDate()));
+  const known = existsSync(join(OUT, "tweets.json")) ? JSON.parse(readFileSync(join(OUT, "tweets.json"), "utf8")).tweets : [];
+  const monthAgo = new Date(today.getTime() - 30 * 86_400_000);
+  const since = known.length && monthAgo > yearAgo ? monthAgo : yearAgo;
   const user = (await api(`users/by/username/${X_USERNAME}`)).data;
-  const since = new Date(Date.UTC(today.getUTCFullYear() - 1, today.getUTCMonth(), today.getUTCDate()));
-  const tweets = [];
+  const fresh = [];
   let next;
   do {
     const params = new URLSearchParams({
@@ -131,7 +136,7 @@ async function x() {
     for (const t of page.data ?? []) {
       const m = t.attachments?.media_keys?.map((k) => media.get(k)).find(Boolean);
       const text = (t.note_tweet?.text ?? t.text).replace(/\s*https:\/\/t\.co\/\w+$/, "");
-      tweets.push({
+      fresh.push({
         id: t.id,
         date: t.created_at,
         text: decode(text),
@@ -141,6 +146,9 @@ async function x() {
     }
     next = page.meta?.next_token;
   } while (next);
+  // Known tweets inside the window that X no longer returns were deleted.
+  const kept = known.filter((t) => new Date(t.date) >= yearAgo && new Date(t.date) < since);
+  const tweets = [...fresh, ...kept].sort((a, b) => b.date.localeCompare(a.date));
   const counts = new Map();
   for (const t of tweets) counts.set(t.date.slice(0, 10), (counts.get(t.date.slice(0, 10)) ?? 0) + 1);
   write("tweets.json", {

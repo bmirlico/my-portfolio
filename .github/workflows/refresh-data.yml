@@ -2,13 +2,16 @@ name: Refresh site data
 
 # Pulls GitHub contributions, newsletter issues and tweets into app/data,
 # and commits only when something changed. The push redeploys the site.
-# New issues normally go live within minutes through the Beehiiv webhook (see scripts/newsletter.mjs).
-# The hourly newsletter-only run catches what the webhook can't, like a deleted post or a feed that lagged
-# behind. The other sources run every 6 hours, which keeps the X API well within its monthly quota.
+# Each schedule refreshes one source:
+# - the newsletter every 10 minutes, so a new Beehiiv issue reaches the site shortly after the feed lists it,
+# - GitHub contributions once a day,
+# - tweets once a week, because the X API bills every post read.
+# A manual run refreshes everything.
 on:
   schedule:
-    - cron: "17 */6 * * *"
-    - cron: "47 * * * *"
+    - cron: "*/10 * * * *"
+    - cron: "17 6 * * *"
+    - cron: "37 6 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -29,8 +32,16 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Fetch data
-        run: node scripts/fetch-data.mjs ${{ github.event.schedule == '47 * * * *' && 'newsletter' || '' }}
+        run: |
+          case "$SCHEDULE" in
+            "*/10 * * * *") sources=newsletter ;;
+            "17 6 * * *") sources=github ;;
+            "37 6 * * 1") sources=x ;;
+            *) sources= ;;
+          esac
+          node scripts/fetch-data.mjs $sources
         env:
+          SCHEDULE: ${{ github.event.schedule }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
       - name: Commit changes
