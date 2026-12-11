@@ -219,42 +219,14 @@ main {
   background: var(--card);
   border-radius: 16px;
 }
+/* Beehiiv's subscribe form (see SubscribeForm). Reserves the iframe's height, so the page doesn't jump when it loads. */
 .sub {
-  display: flex;
-  gap: 6px;
+  min-height: 42px;
 }
-.sub input {
-  flex: 1;
-  min-width: 0;
-  height: 38px;
-  border-radius: 9px;
-  border: 1px solid var(--line);
-  background: #0e0e10;
-  padding: 0 12px;
-  font-size: 13px;
-  outline: none;
-}
-.sub input::placeholder {
-  color: var(--dim);
-}
-.sub input:focus {
-  border-color: var(--line-strong);
-}
-.sub .btn {
-  height: 38px;
-}
-.form-msg {
-  margin-top: 10px;
-  color: var(--mut);
-  font-size: 13px;
-}
-.form-msg a {
-  color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.form-msg.ok {
-  color: var(--ink);
+.sub iframe {
+  display: block;
+  /* The page is color-scheme: dark and Beehiiv's page isn't, which would give the iframe an opaque white backdrop. */
+  color-scheme: normal;
 }
 
 footer {
@@ -606,10 +578,6 @@ footer a:hover {
   margin-top: 12px;
 }
 .hero .sub {
-  max-width: 420px;
-  margin: 26px auto 0;
-}
-.hero .form-msg {
   max-width: 420px;
   margin: 26px auto 0;
 }
@@ -1331,12 +1299,6 @@ footer a:hover {
 @media (max-width: 520px) {
   .grid3 {
     grid-template-columns: 1fr;
-  }
-  .sub {
-    flex-direction: column;
-  }
-  .sub input {
-    flex: none;
   }
   .timeline .row {
     grid-template-columns: 40px 1fr;
