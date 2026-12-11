@@ -3,6 +3,10 @@
 // Run locally with `npm run data`, and every few hours by .github/workflows/refresh-data.yml.
 // Each source is independent: if one fails or has no credentials, its file is left untouched.
 //
+//   node scripts/fetch-data.mjs                     every source, exits 1 if one failed
+//   node scripts/fetch-data.mjs newsletter --soft   only the newsletter, never fails (used by the build)
+//
+//   Newsletter      Beehiiv RSS feed, see scripts/newsletter.mjs
 //   GITHUB_TOKEN    any token (the default Actions token works), for the contribution calendar
 //   X_BEARER_TOKEN  X API app bearer token, for tweets
 //   LinkedIn        no API: export "Content analytics" (past 365 days) from linkedin.com/analytics/creator/content
@@ -13,13 +17,12 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { inflateRawSync } from "node:zlib";
+import { fetchNewsletter } from "./newsletter.mjs";
 
 const ROOT = new URL("..", import.meta.url).pathname;
 const OUT = join(ROOT, "app/data");
 const GITHUB_LOGIN = "bmirlico";
 const X_USERNAME = "bmirlico";
-const RSS_URL = "https://thelearningmachine.dev/rss.xml";
-const WORDS_PER_MINUTE = 230;
 
 const today = new Date();
 const isoDay = (d) => d.toISOString().slice(0, 10);
@@ -97,52 +100,8 @@ const decode = (s) =>
     .replace(/&amp;/g, "&")
     .trim();
 
-const tag = (xml, name) => {
-  const m = xml.match(new RegExp(`<${name}>([\\s\\S]*?)</${name}>`));
-  return m ? decode(m[1]) : "";
-};
-
-async function readingMinutes(url) {
-  try {
-    const html = await (await fetch(url)).text();
-    // Prefer the reading time the blog itself displays.
-    const shown = html.match(/(\d+) ?min read/);
-    if (shown) return Number(shown[1]);
-    const body = html.match(/<article[\s\S]*?<\/article>/)?.[0] ?? html;
-    const text = body
-      .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, " ")
-      .replace(/<[^>]+>/g, " ");
-    const words = text.split(/\s+/).filter(Boolean).length;
-    return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
-  } catch {
-    return null;
-  }
-}
-
 async function newsletter() {
-  const res = await fetch(RSS_URL);
-  if (!res.ok) throw new Error(`RSS ${res.status}`);
-  const xml = await res.text();
-  const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => m[1]);
-  const issues = await Promise.all(
-    items.map(async (item) => {
-      const url = tag(item, "link");
-      return {
-        title: tag(item, "title"),
-        url,
-        slug: url.replace(/\/+$/, "").split("/").pop(),
-        date: isoDay(new Date(tag(item, "pubDate"))),
-        // The feed drops line breaks ("UI state.Server state."): put the space back.
-        excerpt: tag(item, "description")
-          .replace(/([.!?:])(?=[A-Z])/g, "$1 ")
-          .replace(/\s+/g, " ")
-          .slice(0, 220),
-        minutes: await readingMinutes(url),
-      };
-    }),
-  );
-  issues.sort((a, b) => b.date.localeCompare(a.date));
-  write("newsletter.json", { fetchedAt: today.toISOString(), source: RSS_URL, issues });
+  write("newsletter.json", await fetchNewsletter(OUT, today));
 }
 
 async function x() {
@@ -266,8 +225,14 @@ function linkedin() {
 }
 
 const jobs = { github, newsletter, x, linkedin };
+const args = process.argv.slice(2);
+const soft = args.includes("--soft");
+const only = args.filter((a) => !a.startsWith("--"));
+const unknown = only.filter((name) => !(name in jobs));
+if (unknown.length) throw new Error(`Unknown source: ${unknown.join(", ")}. Sources: ${Object.keys(jobs).join(", ")}`);
 let failed = 0;
 for (const [name, job] of Object.entries(jobs)) {
+  if (only.length && !only.includes(name)) continue;
   try {
     await job();
   } catch (e) {
@@ -276,4 +241,4 @@ for (const [name, job] of Object.entries(jobs)) {
     console.log(`${skipped ? "-" : "✗"} ${name}: ${e.message}`);
   }
 }
-process.exit(failed ? 1 : 0);
+process.exit(failed && !soft ? 1 : 0);

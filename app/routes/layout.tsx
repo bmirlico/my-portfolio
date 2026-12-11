@@ -3,14 +3,14 @@ import { Link, Outlet, useLocation } from "react-router";
 import { DotsBackground } from "~/components/DotsBackground";
 import { PERSON } from "~/content/site";
 import { useLocale } from "~/lib/i18n";
-import { LOCALES, PAGES, pageFromPath, pathFor } from "~/lib/paths";
+import { LOCALES, PAGES, pageFromPath, pathFor, sectionFromPath, translatePath } from "~/lib/paths";
 
 export default function SiteLayout() {
   const { locale, t } = useLocale();
   const { pathname } = useLocation();
-  // Prerendering sees "/about/" while the browser may see "/about": pageFromPath normalizes both.
   const current = pageFromPath(pathname);
-  const page = current ?? "home";
+  // On an article, "Newsletter" stays highlighted.
+  const section = sectionFromPath(pathname);
 
   return (
     <>
@@ -32,7 +32,7 @@ export default function SiteLayout() {
                   className="link"
                   to={pathFor(p, locale)}
                   prefetch="intent"
-                  aria-current={p === current ? "page" : undefined}
+                  aria-current={p === current ? "page" : p === section ? "true" : undefined}
                 >
                   {t.nav[p]}
                 </Link>
@@ -46,7 +46,7 @@ export default function SiteLayout() {
                         {l.toUpperCase()}
                       </span>
                     ) : (
-                      <Link to={pathFor(page, l)} hrefLang={l} lang={l} aria-label={t.switchLanguage}>
+                      <Link to={section ? translatePath(pathname, l) : pathFor("home", l)} hrefLang={l} lang={l} aria-label={t.switchLanguage}>
                         {l.toUpperCase()}
                       </Link>
                     )}

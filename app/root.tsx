@@ -14,7 +14,7 @@ export const links: Route.LinksFunction = () => [
   { rel: "shortcut icon", href: "/favicon.ico" },
   { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
   { rel: "manifest", href: "/site.webmanifest" },
-  { rel: "alternate", type: "application/rss+xml", title: "The Learning Machine", href: "https://thelearningmachine.dev/rss.xml" },
+  { rel: "alternate", type: "application/rss+xml", title: "The Learning Machine", href: "/newsletter/rss.xml" },
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {

@@ -1,30 +1,33 @@
 {
-  "fetchedAt": "2026-12-11T11:39:20.100Z",
-  "source": "https://thelearningmachine.dev/rss.xml",
+  "fetchedAt": "2026-12-11T13:07:45.420Z",
+  "source": "https://rss.beehiiv.com/feeds/uBMH1SRsJ1.xml",
   "issues": [
     {
       "title": "Web Security 101 — how attackers borrow your identity, and how to stop them",
-      "url": "https://thelearningmachine.dev/articles/web-security-101-how-attackers-borrow-your-identity-and-how-to-stop-them/",
       "slug": "web-security-101-how-attackers-borrow-your-identity-and-how-to-stop-them",
       "date": "2026-06-04",
-      "excerpt": "I kept seeing the same advice. \"Sanitize your inputs.\" \"Set HttpOnly.\" \"Add a CSRF token.\" I knew these mattered. I even knew how to apply them. But I couldn't have told you what I was actually defend",
-      "minutes": 16
+      "excerpt": "I kept seeing the same advice. \"Sanitize your inputs.\" \"Set HttpOnly.\" \"Add a CSRF token.\" I knew these mattered. I even knew how to apply them. But I couldn't have told you what I was actually…",
+      "subtitle": null,
+      "minutes": 14,
+      "image": null
     },
     {
       "title": "What Is a System’s State? (The Concept I Didn’t Understand at First)",
-      "url": "https://thelearningmachine.dev/articles/what-is-a-systems-state-the-concept-i-didnt-understand-at-first/",
       "slug": "what-is-a-systems-state-the-concept-i-didnt-understand-at-first",
       "date": "2026-01-25",
-      "excerpt": "I kept hearing the word state everywhere. UI state. Server state. Stateful architecture. Stateless APIs. I nodded. I Googled. I moved on. But deep down, I couldn’t explain what state actually meant in simple words. This ",
-      "minutes": 5
+      "excerpt": "I kept hearing the word state everywhere. UI state. Server state. Stateful architecture. Stateless APIs. I nodded. I Googled. I moved on. But deep down, I couldn’t explain what state actually meant…",
+      "subtitle": null,
+      "minutes": 4,
+      "image": null
     },
     {
       "title": "Why I Created The Learning Machine",
-      "url": "https://thelearningmachine.dev/articles/why-i-created-the-learning-machine/",
       "slug": "why-i-created-the-learning-machine",
       "date": "2026-01-12",
-      "excerpt": "I’m 31 years old, a junior developer, and someone who decided to completely rebuild his career from scratch. Not because it was easy. Not because it was obvious. But because something in me felt unfinished — like I wasn’",
-      "minutes": 3
+      "excerpt": "I’m 31 years old, a junior developer, and someone who decided to completely rebuild his career from scratch. Not because it was easy. Not because it was obvious. But because something in me felt…",
+      "subtitle": null,
+      "minutes": 2,
+      "image": null
     }
   ]
 }

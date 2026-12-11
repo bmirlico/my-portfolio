@@ -25,17 +25,35 @@ export function pathFor(page: Page, locale: Locale): string {
   return `${prefix}/${slug}`;
 }
 
+/** Path of a newsletter issue, e.g. ("my-post", "fr") -> "/fr/newsletter/my-post". */
+export function articlePath(slug: string, locale: Locale): string {
+  return `${pathFor("newsletter", locale)}/${slug}`;
+}
+
 export function localeFromPath(pathname: string): Locale {
   return pathname === "/fr" || pathname.startsWith("/fr/") ? "fr" : "en";
 }
 
+/** Path without the language prefix or trailing slashes, e.g. "/fr/newsletter/my-post/" -> "newsletter/my-post". */
+function barePath(pathname: string): string {
+  return pathname.replace(/^\/fr(?=\/|$)/, "").replace(/\/+$/, "").replace(/^\//, "");
+}
+
+/** The page at this exact path, if any. Prerendering sees "/about/" while the browser may see "/about". */
 export function pageFromPath(pathname: string): Page | undefined {
-  const rest = pathname.replace(/^\/fr(?=\/|$)/, "").replace(/\/+$/, "").replace(/^\//, "");
+  const rest = barePath(pathname);
   return PAGES.find((p) => SLUGS[p] === rest);
 }
 
-export const PRERENDER_PATHS = [
-  ...LOCALES.flatMap((locale) => PAGES.map((page) => pathFor(page, locale))),
-  // Rendered by the catch-all route, then moved to /404.html by scripts/postbuild.mjs.
-  "/404",
-];
+/** The top-level page a path belongs to, e.g. "/newsletter/my-post" -> "newsletter". */
+export function sectionFromPath(pathname: string): Page | undefined {
+  const first = barePath(pathname).split("/")[0];
+  return PAGES.find((p) => SLUGS[p] === first);
+}
+
+/** The same page in another language, e.g. ("/newsletter/my-post", "fr") -> "/fr/newsletter/my-post". */
+export function translatePath(pathname: string, locale: Locale): string {
+  const rest = barePath(pathname);
+  const prefix = locale === DEFAULT_LOCALE ? "" : `/${locale}`;
+  return rest ? `${prefix}/${rest}` : prefix || "/";
+}
