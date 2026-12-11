@@ -235,6 +235,8 @@ main {
   inset: 0;
   display: flex;
   gap: 6px;
+  /* The font of the form in Beehiiv, so the swap doesn't show. */
+  font-family: "Inter", var(--sans);
 }
 .sub:has(iframe[data-bhv-sized]) .sub-stand-in {
   display: none;
