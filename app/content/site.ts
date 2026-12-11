@@ -18,6 +18,8 @@ export const PERSON = {
   x: { handle: "bmirlico", url: "https://x.com/bmirlico" },
   linkedin: "https://www.linkedin.com/in/bastien-mirlicourtois/",
   github: "https://github.com/bmirlico",
+  // Beehiiv's own subscribe page, behind the stand-in shown while the embedded form loads.
+  newsletterSubscribe: "https://thelearningmachine.beehiiv.com/subscribe",
   jobTitle: { en: "Product engineer", fr: "Product engineer" } satisfies T,
 };
 

@@ -219,14 +219,41 @@ main {
   background: var(--card);
   border-radius: 16px;
 }
-/* Beehiiv's subscribe form (see SubscribeForm). Reserves the iframe's height, so the page doesn't jump when it loads. */
+/* Beehiiv's subscribe form (see SubscribeForm), 42px high like the form Beehiiv renders. */
 .sub {
+  position: relative;
   min-height: 42px;
 }
 .sub iframe {
   display: block;
   /* The page is color-scheme: dark and Beehiiv's page isn't, which would give the iframe an opaque white backdrop. */
   color-scheme: normal;
+}
+/* Stands in for the form until Beehiiv's loader has sized its iframe, matching the form's style in Beehiiv. */
+.sub-stand-in {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: 6px;
+}
+.sub:has(iframe[data-bhv-sized]) .sub-stand-in {
+  display: none;
+}
+.sub-field {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #0e0e10;
+  padding: 0 16px;
+  color: var(--dim);
+  font-size: 13px;
+}
+.sub-stand-in .btn {
+  height: 42px;
+  padding: 0 16px;
 }
 
 footer {
