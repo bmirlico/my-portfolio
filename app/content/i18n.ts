@@ -49,7 +49,15 @@ const en = {
     micDenied: "Microphone access is needed to talk to my agent.",
     failed: "Could not reach my agent. Try again in a moment.",
   },
-  form: { placeholder: "you@example.com" },
+  form: {
+    placeholder: "you@example.com",
+    emailLabel: "Email address",
+    sending: "Subscribing…",
+    success: "Check your inbox to confirm your subscription.",
+    already: "You're already subscribed. Thanks!",
+    invalid: "That email doesn't look right.",
+    fallback: "Something went wrong. You can subscribe on",
+  },
   newsletter: {
     tagline: "What I didn't understand the first time, written down.",
     small: "Free. A new issue every few weeks. Unsubscribe anytime.",
@@ -160,7 +168,15 @@ const fr: Dict = {
     micDenied: "Il faut autoriser le micro pour parler à mon agent.",
     failed: "Impossible de joindre mon agent. Réessaie dans un instant.",
   },
-  form: { placeholder: "toi@exemple.com" },
+  form: {
+    placeholder: "toi@exemple.com",
+    emailLabel: "Adresse email",
+    sending: "Inscription…",
+    success: "Regarde ta boîte mail pour confirmer ton inscription.",
+    already: "Tu es déjà inscrit. Merci !",
+    invalid: "Cette adresse email ne semble pas valide.",
+    fallback: "Un problème est survenu. Tu peux t'inscrire sur",
+  },
   newsletter: {
     tagline: "Ce que je n'ai pas compris du premier coup, mis par écrit.",
     small: "Gratuit. Un nouveau numéro toutes les quelques semaines. Désinscription en un clic.",

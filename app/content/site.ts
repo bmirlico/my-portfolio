@@ -3,12 +3,6 @@ import type { Locale } from "~/lib/paths";
 /** A string in every supported language. */
 export type T = Record<Locale, string>;
 
-// Beehiiv subscribe forms (Subscribers > Subscribe forms), one per locale and button style.
-export const BEEHIIV_FORMS = {
-  en: { default: "2cb32f6e-12a9-4b52-af5b-147a75f99cc7", accent: "e59b17a3-f09d-495a-aab7-7479455200dc" },
-  fr: { default: "ed885f70-5003-4690-adde-6d6799169aa6", accent: "80cca957-9998-40c0-8a38-b10f724cc6f0" },
-} as const;
-
 export const PERSON = {
   name: "Bastien Mirlicourtois",
   email: "bastienmirlicourtois@gmail.com",
@@ -18,8 +12,8 @@ export const PERSON = {
   x: { handle: "bmirlico", url: "https://x.com/bmirlico" },
   linkedin: "https://www.linkedin.com/in/bastien-mirlicourtois/",
   github: "https://github.com/bmirlico",
-  // Beehiiv's own subscribe page, behind the stand-in shown while the embedded form loads.
-  newsletterSubscribe: "https://thelearningmachine.beehiiv.com/subscribe",
+  // Beehiiv's hosted page for the newsletter, used when the subscribe form can't reach the API.
+  newsletterFallback: "https://thelearningmachine.beehiiv.com/subscribe",
   jobTitle: { en: "Product engineer", fr: "Product engineer" } satisfies T,
 };
 
