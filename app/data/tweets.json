@@ -1,7 +1,91 @@
 {
-  "fetchedAt": "2026-12-15T02:35:54.098Z",
+  "fetchedAt": "2026-12-21T16:06:40.594Z",
   "source": "x-api",
   "tweets": [
+    {
+      "id": "2134632499557126235",
+      "date": "2026-12-20T12:50:22.000Z",
+      "text": "I built ModelExpiry after getting tired of checking four deprecation pages every month.\n\nThe full shutdown registry and CLI are at https://t.co/sZyRhnWVbH. If you want alerts before a model in your repo expires, you can set that up there too. 9/9",
+      "likes": 0,
+      "image": null
+    },
+    {
+      "id": "2134632492233834624",
+      "date": "2026-12-20T12:50:20.000Z",
+      "text": "Model IDs rarely sit in one file. They hide in YAML, JSON, TOML, .env, Terraform, and Dockerfiles.\n\nYou can check a repo in ~10 seconds locally:\n\nnpx modelexpiry scan\n\nRuns offline on your machine. Nothing leaves your repo. 8/9",
+      "likes": 0,
+      "image": null
+    },
+    {
+      "id": "2134632484763828684",
+      "date": "2026-12-20T12:50:18.000Z",
+      "text": "February brings one more OpenAI sweep:\n\n• Feb 1: gpt-5.5-cyber-preview\n• Feb 10: gpt-image-2 -> gpt-image-2.6-sunburst / flare\n• Feb 26: whisper-1, gpt-4o-transcribe, gpt-4o-mini-transcribe, gpt-4o-transcribe-diarize -> gpt-live-transcribe or gpt-transcribe 7/9",
+      "likes": 0,
+      "image": null
+    },
+    {
+      "id": "2134632476773691643",
+      "date": "2026-12-20T12:50:16.000Z",
+      "text": "Jan 30 hits Google Gemini's preview TTS models:\n\n• gemini-3.1-flash-tts-preview\n• gemini-2.5-flash-preview-tts\n• gemini-2.5-pro-preview-tts\n\nGoogle's migration target is gemini-3.8-flash-tts or gemini-3.8-flash-lite-tts. 6/9",
+      "likes": 0,
+      "image": null
+    },
+    {
+      "id": "2134632469202956417",
+      "date": "2026-12-20T12:50:14.000Z",
+      "text": "Jan 22 is Anthropic's turn:\n\n• claude-opus-4-5-20251101 retires from the Claude API and starts returning 404s.\n\nAnthropic recommends moving to claude-opus-5-5. Worth checking Bedrock and OpenRouter too, where older Opus 4.1 IDs sunset even sooner. 5/9",
+      "likes": 0,
+      "image": null
+    },
+    {
+      "id": "2134632460596154763",
+      "date": "2026-12-20T12:50:12.000Z",
+      "text": "Jan 20: OpenAI retires 9 audio & realtime IDs:\n\n• gpt-realtime, gpt-4o-realtime -> gpt-realtime-2.1\n• gpt-realtime-mini, gpt-4o-mini-realtime -> gpt-realtime-2.1-mini\n• gpt-audio(-mini), gpt-4o(-mini)-audio -> gpt-audio-1.5\n• gpt-4o-mini-transcribe-2025-03-20 4/9",
+      "likes": 0,
+      "image": null
+    },
+    {
+      "id": "2134632453218468003",
+      "date": "2026-12-20T12:50:11.000Z",
+      "text": "Jan 14 is the big one for OpenAI:\n\n• gpt-4o (plus dated snapshots)\n• gpt-4o-mini\n• gpt-4.1\n• gpt-4.1-mini\n\nAll four leave the API the same day. OpenAI's replacement is gpt-6-luna. Fine-tunes built on these base models go down with them. 3/9",
+      "likes": 0,
+      "image": null
+    },
+    {
+      "id": "2134632444632735791",
+      "date": "2026-12-20T12:50:09.000Z",
+      "text": "First up, right over New Year's:\n\n• Dec 31 (Mistral): codestral-2508 and codestral-latest retire. No drop-in replacement listed on Mistral's table.\n• Jan 6 (OpenAI): tts-1, tts-1-hd, and gpt-4o-mini-tts shut down. Swap to gpt-realtime-2.1-mini. 2/9",
+      "likes": 0,
+      "image": null
+    },
+    {
+      "id": "2134632436462236107",
+      "date": "2026-12-20T12:50:07.000Z",
+      "text": "27 API model IDs across OpenAI, Anthropic, Mistral, and Google Gemini shut down between Dec 31 and Feb 26. Most teams won't notice until a cron job or voice pipeline starts throwing 404s right after the holidays. Here is the full calendar. 1/9",
+      "likes": 0,
+      "image": null
+    },
+    {
+      "id": "2134424928845779023",
+      "date": "2026-12-19T23:05:33.000Z",
+      "text": "OpenAI's deprecations page:",
+      "likes": 0,
+      "image": null
+    },
+    {
+      "id": "2134424765465047208",
+      "date": "2026-12-19T23:04:54.000Z",
+      "text": "OpenAI shuts down gpt-4o, gpt-4o-mini, gpt-4.1 and gpt-4.1-mini on Jan 14.\n\nThat's 25 days.\n\nIf any of them is still hardcoded somewhere in your repo, those calls start failing that day. Check in 10 seconds:\n\nnpx modelexpiry scan\n\nOfficial OpenAI list in the reply.",
+      "likes": 1,
+      "image": null
+    },
+    {
+      "id": "2134424561529548823",
+      "date": "2026-12-19T23:04:05.000Z",
+      "text": "One more person to the party. Getting back to building in public.\n\nI'm Bastien, indie hacker in France. Right now I'm building:\n- ModelExpiry: scans repos before an AI model shuts down\n- Elderly: daily calls for grandparents who live alone\n\nPosting my learnings along the way.",
+      "likes": 7,
+      "image": null
+    },
     {
       "id": "2062585527950311868",
       "date": "2026-06-04T17:21:25.000Z",
@@ -25,12 +109,6 @@
     }
   ],
   "daily": [
-    ["2025-12-16", 0],
-    ["2025-12-17", 0],
-    ["2025-12-18", 0],
-    ["2025-12-19", 0],
-    ["2025-12-20", 0],
-    ["2025-12-21", 0],
     ["2025-12-22", 0],
     ["2025-12-23", 0],
     ["2025-12-24", 0],
@@ -389,6 +467,12 @@
     ["2026-12-12", 0],
     ["2026-12-13", 0],
     ["2026-12-14", 0],
-    ["2026-12-15", 0]
+    ["2026-12-15", 0],
+    ["2026-12-16", 0],
+    ["2026-12-17", 0],
+    ["2026-12-18", 0],
+    ["2026-12-19", 3],
+    ["2026-12-20", 9],
+    ["2026-12-21", 0]
   ]
 }
