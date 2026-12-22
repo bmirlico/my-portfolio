@@ -1,7 +1,16 @@
 {
-  "fetchedAt": "2026-12-11T13:07:45.420Z",
+  "fetchedAt": "2026-12-22T17:42:52.552Z",
   "source": "https://rss.beehiiv.com/feeds/uBMH1SRsJ1.xml",
   "issues": [
+    {
+      "title": "OpenAI's policy says 6 months. gpt-4o and gpt-4.1 got 92 days.",
+      "slug": "openai-s-policy-says-6-months-gpt-4o-and-gpt-4-1-got-92-days",
+      "date": "2026-12-22",
+      "excerpt": "If you open OpenAI's official API deprecations page today and scroll down to the deprecation policy, you read this: \"Unless safety or compliance concerns require a faster timeline, we provide the…",
+      "subtitle": null,
+      "minutes": 4,
+      "image": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/0cc0b08b-b4a2-45f7-bbe9-7ed4f8bb1913/upload_ba6dc66f0e1fdad1.png"
+    },
     {
       "title": "Web Security 101 — how attackers borrow your identity, and how to stop them",
       "slug": "web-security-101-how-attackers-borrow-your-identity-and-how-to-stop-them",
