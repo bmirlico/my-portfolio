@@ -1,7 +1,231 @@
 {
-  "fetchedAt": "2026-12-21T16:06:40.594Z",
+  "fetchedAt": "2026-12-28T17:12:03.380Z",
   "source": "x-api",
   "tweets": [
+    {
+      "id": "2137557421300314507",
+      "date": "2026-12-28T14:32:57.000Z",
+      "text": "Saving this for Elderly. A daily AI companion for grandparents has to remember yesterday's call, and that's exactly what this covers.",
+      "likes": 0,
+      "image": null
+    },
+    {
+      "id": "2137537275810455705",
+      "date": "2026-12-28T13:12:54.000Z",
+      "text": "Full list with official sources: https://t.co/dIl3JPLW4F – check your repo: npx modelexpiry scan",
+      "likes": 0,
+      "image": null
+    },
+    {
+      "id": "2137534822603980843",
+      "date": "2026-12-28T13:03:09.000Z",
+      "text": "This week's AI model shutdowns, Dec 31 – Jan 8:\n\ncodestral-2508 (Mistral) – Dec 31\nphi-4 (OpenRouter) – Dec 31\nFLUX-1.1-pro (Azure) – Jan 5\ntts-1 / gpt-4o-mini-tts – Jan 6\nclaude-opus-4-1 (Bedrock) – Jan 8\n\nI checked replacements too. Only the tts models have one.",
+      "likes": 0,
+      "image": "https://pbs.twimg.com/media/HaoMhxbXcAAkg1C.png"
+    },
+    {
+      "id": "2137266639167234404",
+      "date": "2026-12-27T19:17:29.000Z",
+      "text": "Full list with official sources: https://t.co/dIl3JPMtUd\n\n(Dec 31 is next: codestral-2508 on Mistral API & OpenRouter, plus phi-4 on OpenRouter.)",
+      "likes": 0,
+      "image": null
+    },
+    {
+      "id": "2137266564743217360",
+      "date": "2026-12-27T19:17:12.000Z",
+      "text": "5 non-OpenAI models go offline on OpenRouter tomorrow (Dec 28), with no replacement listed.\n\n5-second grep before Monday:\n\nrg \"opus-4\\.1|gemini-(2\\.5-pro|3-pro-image|3\\.1-flash-(image|lite))-preview\"\n\nFull list below. Run npx modelexpiry scan to check locally.",
+      "likes": 0,
+      "image": "https://pbs.twimg.com/media/HakYmtWXYAAR-qR.jpg"
+    },
+    {
+      "id": "2137239998923755526",
+      "date": "2026-12-27T17:31:38.000Z",
+      "text": "Full article (12 tips):",
+      "likes": 0,
+      "image": null
+    },
+    {
+      "id": "2137239843419967761",
+      "date": "2026-12-27T17:31:01.000Z",
+      "text": "Bookmarked Addy Osmani's Claude Code article yesterday.\n\nTip #1 alone is worth the read: spend one session teaching Claude how to start and test your app, save it as a skill, then pair it with a Stop hook so tests run on their own.",
+      "likes": 0,
+      "image": null
+    },
+    {
+      "id": "2137209778439106585",
+      "date": "2026-12-27T15:31:33.000Z",
+      "text": "Same. Building a small script just for your own workflow used to feel like procrastination. Now it takes an hour and saves you every week.",
+      "likes": 0,
+      "image": null
+    },
+    {
+      "id": "2137172177766253036",
+      "date": "2026-12-27T13:02:08.000Z",
+      "text": "I'm collecting the oldest ones still running ahead of the Jan 14 gpt-4o shutdown. Drop yours, no judgment.\n\nAnd if you want to check which ones in your repo have a shutdown date coming up: https://t.co/dIl3JPMtUd (or npx modelexpiry scan).",
+      "likes": 0,
+      "image": null
+    },
+    {
+      "id": "2137172022451126647",
+      "date": "2026-12-27T13:01:31.000Z",
+      "text": "What's the oldest AI model ID still hardcoded in your prod code?\n\nMine? gpt-4o-2024-05-13.",
+      "likes": 0,
+      "image": null
+    },
+    {
+      "id": "2136909348375027961",
+      "date": "2026-12-26T19:37:45.000Z",
+      "text": "What's your default coding agent setup right now? Cursor, Claude Code, Codex, or something else?",
+      "likes": 0,
+      "image": null
+    },
+    {
+      "id": "2136892550804119802",
+      "date": "2026-12-26T18:31:00.000Z",
+      "text": "Week 1 numbers for ModelExpiry: 0 to 12 followers here, 100 GitHub repos scanned, and 40 impressions in Google Search Console (0 clicks yet). Still tiny, but real search queries finally started showing up.",
+      "likes": 0,
+      "image": null
+    },
+    {
+      "id": "2136817384858271906",
+      "date": "2026-12-26T13:32:19.000Z",
+      "text": "If you're about to swap gpt-4o or Opus 4.5 next month, running an eval first is probably the smartest move you can make.",
+      "likes": 0,
+      "image": null
+    },
+    {
+      "id": "2136760466978324607",
+      "date": "2026-12-26T09:46:09.000Z",
+      "text": "Scan your repo locally with the free CLI:\n\nnpx modelexpiry scan\n\nShutdown dates:",
+      "likes": 0,
+      "image": null
+    },
+    {
+      "id": "2136760399295103464",
+      "date": "2026-12-26T09:45:52.000Z",
+      "text": "I put together an 8-slide field guide for the AI model shutdowns between Dec 28 and Jan 22.\n\nDates for OpenAI, Anthropic, Google, Mistral and AWS Bedrock, the Jan 6 speech endpoint trap, and a CI check you can copy.",
+      "likes": 0,
+      "image": "https://pbs.twimg.com/media/HadMN_5WkAACIds.jpg"
+    },
+    {
+      "id": "2136550341680468394",
+      "date": "2026-12-25T19:51:11.000Z",
+      "text": "You can clone the app in an afternoon. You can't clone the users who actually trust it with their credit card.",
+      "likes": 0,
+      "image": null
+    },
+    {
+      "id": "2136543049614516624",
+      "date": "2026-12-25T19:22:12.000Z",
+      "text": "If you use OpenAI or Anthropic in prod, do you actually track model shutdown dates, or just wait for it to break?",
+      "likes": 0,
+      "image": null
+    },
+    {
+      "id": "2136452979339444275",
+      "date": "2026-12-25T13:24:18.000Z",
+      "text": "I've been leaving high effort on by default this whole time, paying more for worse answers.",
+      "likes": 0,
+      "image": null
+    },
+    {
+      "id": "2136449746177007956",
+      "date": "2026-12-25T13:11:27.000Z",
+      "text": "Method: top 100 repos tagged llm, openai, ai-agents or chatgpt. Read-only shallow clone, modelexpiry 0.1.10 (Dec 24 registry, 848 models).\n\nDocs, tests, examples & .github/ excluded. Reference != live call.\n\nScan yours locally: npx modelexpiry scan",
+      "likes": 0,
+      "image": null
+    },
+    {
+      "id": "2136449588034728382",
+      "date": "2026-12-25T13:10:49.000Z",
+      "text": "I re-scanned the 100 most-starred AI repos on GitHub. 70 reference a model retiring in 60 days (39 outside OpenAI):\n\ngpt-4o (Jan 14): 60\ngpt-4o-mini (Jan 14): 50\nclaude-opus-4-5 (Jan 22): 32\ncodestral-2508 (Dec 31): 12\n\n83 shipped new commits since Dec 17 and none removed gpt-4o.",
+      "likes": 0,
+      "image": "https://pbs.twimg.com/media/HaYxhkCWcAEDCD8.jpg"
+    },
+    {
+      "id": "2136409985907372115",
+      "date": "2026-12-25T10:33:27.000Z",
+      "text": "The guy who created Claude Code barely uses the CLI anymore.",
+      "likes": 0,
+      "image": null
+    },
+    {
+      "id": "2136077580809728056",
+      "date": "2026-12-24T12:32:36.000Z",
+      "text": "Full list of upcoming shutdowns: https://t.co/dIl3JPLW4F\n\nOr scan your repo locally: npx modelexpiry scan",
+      "likes": 0,
+      "image": null
+    },
+    {
+      "id": "2136077421233254526",
+      "date": "2026-12-24T12:31:58.000Z",
+      "text": "I just checked my deprecation tracker for next week. Here's every AI model shutting down between Dec 28 and Dec 31:\n\n- claude-opus-4.1 (OpenRouter, Dec 28)\n- 4 Gemini previews (OpenRouter, Dec 28)\n- codestral-2508 (Mistral API, Dec 31)\n- phi-4 (OpenRouter, Dec 31)",
+      "likes": 0,
+      "image": "https://pbs.twimg.com/media/HaTfBMkWMAELSvY.jpg"
+    },
+    {
+      "id": "2135805588332585298",
+      "date": "2026-12-23T18:31:48.000Z",
+      "text": "Switching models is never just swapping a string. It hurts more when the provider picks the deadline for you, like gpt-4o and gpt-4.1 on Jan 14.",
+      "likes": 0,
+      "image": null
+    },
+    {
+      "id": "2135760498419552496",
+      "date": "2026-12-23T15:32:37.000Z",
+      "text": "Worth checking your model IDs in the same cleanup. People refresh prompts when a new version lands, then leave an old model string sitting in a helper file or CI config until shutdown day.",
+      "likes": 0,
+      "image": null
+    },
+    {
+      "id": "2135684780448715137",
+      "date": "2026-12-23T10:31:45.000Z",
+      "text": "Full deprecation list with official sources:\nhttps://t.co/dIl3JPMtUd\n\nScan a repo locally:\nnpx modelexpiry scan",
+      "likes": 0,
+      "image": null
+    },
+    {
+      "id": "2135684652408901922",
+      "date": "2026-12-23T10:31:14.000Z",
+      "text": "If a deprecation scanner cries wolf once, devs uninstall it.\n\nModelExpiry only reads official docs and holds updates for review if a model vanishes, a date shifts, or >20% changes.\n\n845 models across 29 providers. Which provider has the worst deprecation page?",
+      "likes": 0,
+      "image": "https://pbs.twimg.com/media/HaN52gjWoAA7T1V.jpg"
+    },
+    {
+      "id": "2135476818794696945",
+      "date": "2026-12-22T20:45:23.000Z",
+      "text": "Next in line: SaaS pricing 🤫",
+      "likes": 0,
+      "image": null
+    },
+    {
+      "id": "2135327107349672255",
+      "date": "2026-12-22T10:50:29.000Z",
+      "text": "Full breakdown, exact notice table, and migration checklist:\nhttps://t.co/Rtz86nPf6v\n\nLive deprecation calendar across OpenAI, Anthropic, and Google:",
+      "likes": 0,
+      "image": null
+    },
+    {
+      "id": "2135325923046031504",
+      "date": "2026-12-22T10:45:47.000Z",
+      "text": "OpenAI's deprecation page says \"At least 6 months\" for GA models. On the same page, gpt-4o and gpt-4.1 went from announcement (Oct 14) to shutdown (Jan 14) in 92 days.\n\nMeanwhile, gpt-5.3-codex (a specialized variant with a 3-month minimum) got 182 days. gpt-realtime and whisper-1 got 184 days.\n\nAnd tts-1 shuts down even earlier, on Jan 6 (97 days' notice), with a replacement that doesn't run on /v1/audio/speech.\n\n23 days left until Jan 14. I wrote down the exact notice table, what breaks in January, and a short migration checklist before the holidays end.\n\nFull post in the first reply.",
+      "likes": 1,
+      "image": "https://pbs.twimg.com/media/HaIzk3WWAAEaj3S.png"
+    },
+    {
+      "id": "2135156055239954883",
+      "date": "2026-12-21T23:30:47.000Z",
+      "text": "Full deprecation list, docs, and GitHub App/Action setup are here:\nhttps://t.co/sZyRhnWVbH\n\nOr try it locally right now:\nnpx modelexpiry scan",
+      "likes": 0,
+      "image": null
+    },
+    {
+      "id": "2135155753413386739",
+      "date": "2026-12-21T23:29:35.000Z",
+      "text": "I ran my CLI on an 80k-star repo this morning and found gpt-4o-mini on line 17, 24 days before OpenAI shuts it down.\n\nThat's why I built ModelExpiry.\n\nYou run it on a repo and it lists every AI model ID with its official shutdown date. fix swaps retiring models for the official replacement and leaves the rest of the file alone. ci fails a PR if someone (or a coding agent) adds a model on its way out.\n\nThe CLI needs no account and your code never leaves your machine.\n\nFree for 1 repo, $19/year for Pro, or $29 once for lifetime.\n\nnpx modelexpiry scan",
+      "likes": 0,
+      "image": "https://pbs.twimg.com/amplify_video_thumb/2135155669120565248/img/JDfY0bVwr52yiWed.jpg"
+    },
     {
       "id": "2134632499557126235",
       "date": "2026-12-20T12:50:22.000Z",
@@ -109,13 +333,6 @@
     }
   ],
   "daily": [
-    ["2025-12-22", 0],
-    ["2025-12-23", 0],
-    ["2025-12-24", 0],
-    ["2025-12-25", 0],
-    ["2025-12-26", 0],
-    ["2025-12-27", 0],
-    ["2025-12-28", 0],
     ["2025-12-29", 0],
     ["2025-12-30", 0],
     ["2025-12-31", 0],
@@ -473,6 +690,13 @@
     ["2026-12-18", 0],
     ["2026-12-19", 3],
     ["2026-12-20", 9],
-    ["2026-12-21", 0]
+    ["2026-12-21", 2],
+    ["2026-12-22", 3],
+    ["2026-12-23", 4],
+    ["2026-12-24", 2],
+    ["2026-12-25", 6],
+    ["2026-12-26", 5],
+    ["2026-12-27", 7],
+    ["2026-12-28", 3]
   ]
 }
